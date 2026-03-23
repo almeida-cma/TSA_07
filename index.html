@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tecnologia e Sistemas de Informação 📊 | Guia Interativo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0a0c14;
+      --card: #1e2430;
+      --accent: #00d4ff;
+      --accent2: #e94560;
+      --accent3: #0f3460;
+      --accent4: #f9a826;
+      --text: #f0f0f0;
+      --muted: #b2bec3;
+      --success: #00b894;
+      --warning: #fdcb6e;
+      --data: #6c5ce7;
+      --info: #00cec9;
+      --knowledge: #fdcb6e;
+      --erp: #00b894;
+      --crm: #e84342;
+      --scm: #0984e3;
+    }
+
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+      background: radial-gradient(circle at 30% 10%, #2d3436, var(--bg) 80%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Partículas */
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 25s infinite linear;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+    }
+
+    /* Cabeçalho */
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.2), transparent 70%);
+      z-index: -1;
+    }
+
+    .glitch {
+      position: relative;
+      font-size: 3.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                  -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                  0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+      animation: glitch 3s infinite;
+    }
+
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      2% { transform: translate(-2px, 2px); }
+      4% { transform: translate(-2px, -2px); }
+      6% { transform: translate(2px, 2px); }
+      8% { transform: translate(2px, -2px); }
+      10% { transform: translate(0); }
+      100% { transform: translate(0); }
+    }
+
+    header p {
+      max-width: 800px;
+      margin: 2rem auto;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .typed-text {
+      color: var(--accent2);
+      border-right: 2px solid var(--accent2);
+      padding-right: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: var(--accent2); }
+      50% { border-color: transparent; }
+    }
+
+    /* Seções */
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(30, 36, 48, 0.95), rgba(10, 12, 20, 0.95));
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0, 212, 255, 0.3);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--accent2);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 1rem 2rem;
+      border-radius: 2rem;
+      border: none;
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .tab-btn:hover {
+      background: rgba(0, 212, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 212, 255, 0.3);
+      border-color: var(--accent2);
+    }
+
+    .tab-content {
+      background: rgba(30, 36, 48, 0.8);
+      border-radius: 2rem;
+      padding: 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hierarquia */
+    .hierarchy {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      background: rgba(0,0,0,0.3);
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+
+    .hierarchy-box {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      min-width: 180px;
+      text-align: center;
+      border: 2px solid;
+    }
+
+    .data-box { border-color: var(--data); }
+    .info-box { border-color: var(--info); }
+    .knowledge-box { border-color: var(--knowledge); }
+
+    .hierarchy-arrow {
+      font-size: 2rem;
+      color: var(--accent2);
+    }
+
+    /* Sistema Grid */
+    .system-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .system-item {
+      background: rgba(0,0,0,0.3);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent);
+    }
+
+    .system-item:hover {
+      transform: scale(1.05);
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* Níveis Hierárquicos */
+    .levels-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .level-card {
+      background: rgba(0,0,0,0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      width: 250px;
+      text-align: center;
+      border-top: 5px solid;
+    }
+
+    .level-operacional { border-color: var(--success); }
+    .level-gerencial { border-color: var(--warning); }
+    .level-estrategico { border-color: var(--accent2); }
+
+    /* Pilares Segurança */
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .security-pillar {
+      background: rgba(0,0,0,0.3);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    /* Terminal */
+    .terminal {
+      background: #0a0a1a;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      color: #00ffaa;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .terminal-dot.red { background: #ff5f56; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #27ca3f; }
+
+    /* Botão de voltar ao topo */
+    .back-to-top {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: rgba(0, 212, 255, 0.2);
+      border-radius: 2rem;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .back-to-top:hover {
+      background: rgba(0, 212, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* Progresso */
+    .progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(30, 36, 48, 0.8);
+      z-index: 1000;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .glitch { font-size: 2rem; }
+      .hierarchy { flex-direction: column; }
+      .hierarchy-arrow { transform: rotate(90deg); }
+      .levels-container { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="particles"></div>
+
+  <header>
+    <div class="header-bg"></div>
+    <div class="title-container">
+      <h1 class="glitch">TECNOLOGIA E<span class="glitch"></span><span class="glitch"></span></h1>
+      <h2 style="font-size: 2.5rem; margin-top: 0.5rem;">SISTEMAS DE INFORMAÇÃO 📊</h2>
+    </div>
+    <p>Transformando dados em decisões estratégicas. O coração tecnológico das organizações.</p>
+    <p style="margin-top: 1rem;">
+      <span class="typed-text" id="typedText"></span>
+    </p>
+  </header>
+
+  <!-- Seção 1: O que é TI -->
+  <section>
+    <h2 class="section-title fade-in">💡 O que é Tecnologia da Informação?</h2>
+    <div class="grid">
+      <div class="card fade-in">
+        <div class="card-icon">🖥️</div>
+        <h3>Definição</h3>
+        <p>Conjunto de tecnologias que otimizam a transformação de dados em informações.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🎯</div>
+        <h3>Objetivo Central</h3>
+        <p>Produção, armazenamento, acesso, transmissão, segurança e uso das informações.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🏢</div>
+        <h3>Na Empresa</h3>
+        <p>TI é o coração que liga a empresa, tornando decisões mais fáceis e assertivas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 2: Hierarquia da Informação -->
+  <section>
+    <h2 class="section-title fade-in">📈 Hierarquia da Informação</h2>
+    
+    <div class="hierarchy fade-in">
+      <div class="hierarchy-box data-box">
+        <i class="fas fa-database" style="font-size: 2rem; color: var(--data);"></i>
+        <h3>DADOS</h3>
+        <p>Elementos brutos, sem significado isolado</p>
+        <small>Ex: "25°C", "João", "R$1.500"</small>
+      </div>
+      <div class="hierarchy-arrow">→</div>
+      <div class="hierarchy-box info-box">
+        <i class="fas fa-info-circle" style="font-size: 2rem; color: var(--info);"></i>
+        <h3>INFORMAÇÃO</h3>
+        <p>Dados processados/organizados que geram significado</p>
+        <small>Ex: "Temperatura de 25°C em São Paulo"</small>
+      </div>
+      <div class="hierarchy-arrow">→</div>
+      <div class="hierarchy-box knowledge-box">
+        <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--knowledge);"></i>
+        <h3>CONHECIMENTO</h3>
+        <p>Produto da informação que permite ação</p>
+        <small>Ex: "Planejar estoque de roupas de verão"</small>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card fade-in">
+        <h4>Processo de Transformação</h4>
+        <p>DADOS BRUTOS → PROCESSAMENTO → INFORMAÇÃO → ANÁLISE → CONHECIMENTO → AÇÃO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 3: Qualidade da Informação -->
+  <section>
+    <h2 class="section-title fade-in">✨ Qualidade da Informação</h2>
+    <div class="grid">
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Confiabilidade</h4>
+        <p>Fonte confiável e processo seguro</p>
+      </div>
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Precisão</h4>
+        <p>Dados exatos e corretos</p>
+      </div>
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Atualidade</h4>
+        <p>Dados recentes e válidos</p>
+      </div>
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Completude</h4>
+        <p>Abrange todos os aspectos necessários</p>
+      </div>
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Clareza</h4>
+        <p>Fácil compreensão</p>
+      </div>
+      <div class="card fade-in">
+        <i class="fas fa-check-circle" style="color: var(--success);"></i>
+        <h4>Segurança</h4>
+        <p>Protegida contra acesso não autorizado</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 4: Evolução da TI -->
+  <section>
+    <h2 class="section-title fade-in">📅 Evolução da Tecnologia da Informação</h2>
+    <div class="grid">
+      <div class="card fade-in">
+        <h4>1960 - Processamento de Dados</h4>
+        <p>Computadores transistorizados; uso necessário expande</p>
+      </div>
+      <div class="card fade-in">
+        <h4>1970 - Sistemas de Informação</h4>
+        <p>Implementação de sistemas; linguagens de alto nível</p>
+      </div>
+      <div class="card fade-in">
+        <h4>1980 - Inovação Competitiva</h4>
+        <p>Interfaces amigáveis; soluções tecnológicas fundamentais</p>
+      </div>
+      <div class="card fade-in">
+        <h4>1990 - Integração</h4>
+        <p>TICs se consolidam; internet; redes integradas</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 5: Níveis de TI e Hierarquia -->
+  <section>
+    <h2 class="section-title fade-in">🏛️ Níveis Hierárquicos dos SI</h2>
+    
+    <div class="levels-container fade-in">
+      <div class="level-card level-operacional">
+        <i class="fas fa-tasks" style="font-size: 2rem;"></i>
+        <h3>Nível Operacional</h3>
+        <p>Rotinas diárias, processos básicos</p>
+        <small>Sistemas: Folha de pagamento, contas a pagar/receber</small>
+      </div>
+      <div class="level-card level-gerencial">
+        <i class="fas fa-chart-line" style="font-size: 2rem;"></i>
+        <h3>Nível Gerencial</h3>
+        <p>Controle e gestão de setores</p>
+        <small>Sistemas: Controle de estoque, fluxo de caixa</small>
+      </div>
+      <div class="level-card level-estrategico">
+        <i class="fas fa-chart-pie" style="font-size: 2rem;"></i>
+        <h3>Nível Estratégico</h3>
+        <p>Alta direção, decisões estratégicas</p>
+        <small>Sistemas: Política de preços, análise de investimentos</small>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 2rem;">
+      <div class="card fade-in">
+        <h4>SIT - Sistema de Informação Transacional</h4>
+        <p>Nível operacional. Processa transações diárias.</p>
+      </div>
+      <div class="card fade-in">
+        <h4>SIG - Sistema de Informação Gerencial</h4>
+        <p>Nível gerencial. Apoia decisões táticas.</p>
+      </div>
+      <div class="card fade-in">
+        <h4>SIE - Sistema de Informação Executiva</h4>
+        <p>Nível estratégico. Apoia alta direção.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 6: Sistemas Organizacionais (Tabs) -->
+  <section>
+    <h2 class="section-title fade-in">🏢 Sistemas de Informação Organizacionais</h2>
+    
+    <div class="tabs fade-in">
+      <button class="tab-btn active" data-tab="erp">ERP</button>
+      <button class="tab-btn" data-tab="crm">CRM</button>
+      <button class="tab-btn" data-tab="scm">SCM</button>
+      <button class="tab-btn" data-tab="plm">PLM</button>
+      <button class="tab-btn" data-tab="bpm">BPM</button>
+    </div>
+
+    <div id="erp-tab" class="tab-content">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <i class="fas fa-chart-pie" style="font-size: 3rem; color: var(--erp);"></i>
+      </div>
+      <h3>ERP - Enterprise Resource Planning</h3>
+      <p><strong>Definição:</strong> Sistema de gestão empresarial que integra todas as áreas da organização.</p>
+      <p><strong>Módulos:</strong> Vendas, Finanças, Estoque, Compras, RH, Produção, Logística</p>
+      <p><strong>Benefícios:</strong> Automatização, eliminação de planilhas, melhoria na comunicação, aumento de produtividade</p>
+    </div>
+
+    <div id="crm-tab" class="tab-content" style="display: none;">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <i class="fas fa-users" style="font-size: 3rem; color: var(--crm);"></i>
+      </div>
+      <h3>CRM - Customer Relationship Management</h3>
+      <p><strong>Definição:</strong> Sistema que gerencia o relacionamento da empresa com o cliente.</p>
+      <p><strong>Funções:</strong> Antecipar desejos e necessidades, conduzir processo natural de compra</p>
+      <p><strong>Benefícios:</strong> Integração de informações, gerenciamento de contatos, geração de propostas, pesquisa de mercado</p>
+    </div>
+
+    <div id="scm-tab" class="tab-content" style="display: none;">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <i class="fas fa-truck" style="font-size: 3rem; color: var(--scm);"></i>
+      </div>
+      <h3>SCM - Supply Chain Management</h3>
+      <p><strong>Definição:</strong> Sistema de gestão da cadeia de suprimentos.</p>
+      <p><strong>Componentes:</strong> Planejamento de demanda, promessa de pedidos, otimização de rede, produção e distribuição</p>
+    </div>
+
+    <div id="plm-tab" class="tab-content" style="display: none;">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--warning);"></i>
+      </div>
+      <h3>PLM - Product Lifecycle Management</h3>
+      <p><strong>Definição:</strong> Tecnologia que gerencia o ciclo de vida completo do produto.</p>
+      <p><strong>Ciclo:</strong> INTRODUÇÃO → CRESCIMENTO → MATURIDADE → DECLÍNIO</p>
+      <p><strong>Benefícios:</strong> Compreensão do mercado, redução de custos, análise de riscos</p>
+    </div>
+
+    <div id="bpm-tab" class="tab-content" style="display: none;">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <i class="fas fa-chart-simple" style="font-size: 3rem; color: var(--accent);"></i>
+      </div>
+      <h3>BPM - Business Process Management</h3>
+      <p><strong>Definição:</strong> Sistema de gerenciamento de processos organizacionais.</p>
+      <p><strong>Foco:</strong> Inovação e melhoria contínua, automação de processos</p>
+      <p><strong>Benefícios:</strong> Transparência, maior controle, aumento de produtividade, redução de custos</p>
+    </div>
+  </section>
+
+  <!-- Seção 7: Segurança da Informação -->
+  <section>
+    <h2 class="section-title fade-in">🔒 Segurança da Informação</h2>
+    
+    <div class="security-grid fade-in">
+      <div class="security-pillar">
+        <i class="fas fa-lock" style="font-size: 2rem;"></i>
+        <h4>Confidencialidade</h4>
+        <p>Apenas usuários autorizados acessam os dados</p>
+      </div>
+      <div class="security-pillar">
+        <i class="fas fa-check-double" style="font-size: 2rem;"></i>
+        <h4>Integridade</h4>
+        <p>Dados não sofrem alteração na transmissão</p>
+      </div>
+      <div class="security-pillar">
+        <i class="fas fa-clock" style="font-size: 2rem;"></i>
+        <h4>Disponibilidade</h4>
+        <p>Sistema acessível quando necessário</p>
+      </div>
+      <div class="security-pillar">
+        <i class="fas fa-id-card" style="font-size: 2rem;"></i>
+        <h4>Autenticidade</h4>
+        <p>Dados verdadeiros, usuários legítimos</p>
+      </div>
+      <div class="security-pillar">
+        <i class="fas fa-gavel" style="font-size: 2rem;"></i>
+        <h4>Não Repúdio</h4>
+        <p>Usuário não pode negar autoria de ato</p>
+      </div>
+      <div class="security-pillar">
+        <i class="fas fa-file-contract" style="font-size: 2rem;"></i>
+        <h4>Conformidade</h4>
+        <p>Seguir leis e regulamentos aplicáveis</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção 8: Tipos de SI -->
+  <section>
+    <h2 class="section-title fade-in">📋 Tipos de Sistemas de Informação</h2>
+    
+    <div class="system-grid fade-in">
+      <div class="system-item">📊 Data Warehouse</div>
+      <div class="system-item">🔍 Data Mining</div>
+      <div class="system-item">📈 Business Intelligence</div>
+      <div class="system-item">🛒 E-commerce</div>
+      <div class="system-item">🌐 Intranet/Extranet</div>
+      <div class="system-item">📄 GED (Gestão Eletrônica)</div>
+      <div class="system-item">🗺️ GIS (Sistemas Geográficos)</div>
+      <div class="system-item">🎮 Sistemas de Simulação</div>
+      <div class="system-item">🤖 Sistemas de Automação</div>
+      <div class="system-item">📚 Sistemas de Gestão do Conhecimento</div>
+    </div>
+  </section>
+
+  <!-- Seção 9: Curiosidades -->
+  <section>
+    <h2 class="section-title fade-in">🤔 Você Sabia?</h2>
+    <div class="terminal fade-in">
+      <div class="terminal-header">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span style="margin-left: 1rem;">Curiosidades sobre TI e SI</span>
+      </div>
+      <div class="terminal-line">> O primeiro ERP surgiu na década de 1960 como sistema de controle de estoque.</div>
+      <div class="terminal-line">> Empresas que usam CRM aumentam retenção de clientes em até 27%.</div>
+      <div class="terminal-line">> 90% dos dados mundiais foram criados nos últimos 2 anos.</div>
+      <div class="terminal-line">> Big Data e IA estão transformando os sistemas de informação.</div>
+      <div class="terminal-line">> A segurança da informação é uma das áreas que mais cresce em TI.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p>📊 <strong>Tecnologia e Sistemas de Informação</strong> - Transformando dados em decisões.</p>
+      <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.7;">
+        Do dado ao conhecimento, da TI ao negócio.
+      </p>
+      <div style="margin-top: 2rem;">
+        <button class="back-to-top" id="backToTopBtn">↑ Voltar ao início</button>
+      </div>
+      <p style="margin-top: 2rem; font-size: 0.75rem; opacity: 0.5;">
+        Baseado nos estudos de sistemas de informação e tecnologia
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Função para rolar ao topo
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Função para alternar abas
+    function setupTabs() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function(e) {
+          const tabId = this.getAttribute('data-tab');
+          
+          // Esconder todos os conteúdos
+          document.querySelectorAll('.tab-content').forEach(content => {
+            content.style.display = 'none';
+          });
+          
+          // Mostrar o conteúdo selecionado
+          const selectedContent = document.getElementById(`${tabId}-tab`);
+          if (selectedContent) {
+            selectedContent.style.display = 'block';
+          }
+          
+          // Remover classe active de todos os botões
+          tabs.forEach(t => t.classList.remove('active'));
+          
+          // Adicionar classe active no botão clicado
+          this.classList.add('active');
+        });
+      });
+    }
+
+    // Inicialização de partículas
+    function initParticles() {
+      const particlesContainer = document.getElementById('particles');
+      if (!particlesContainer) return;
+      
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDelay = `${Math.random() * 20}s`;
+        particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Texto digitado
+    function initTypedText() {
+      const texts = [
+        "Dados → Informação → Conhecimento...",
+        "ERP, CRM, SCM, PLM, BPM...",
+        "Segurança: confidencialidade, integridade...",
+        "Do nível operacional ao estratégico...",
+        "TI é o coração das organizações..."
+      ];
+      let index = 0;
+      const typedElement = document.getElementById('typedText');
+      if (!typedElement) return;
+      
+      function typeText() {
+        const text = texts[index];
+        typedElement.textContent = '';
+        let charIndex = 0;
+        
+        function typeChar() {
+          if (charIndex < text.length) {
+            typedElement.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeChar, 50);
+          } else {
+            setTimeout(() => deleteText(), 2000);
+          }
+        }
+        
+        function deleteText() {
+          if (typedElement.textContent.length > 0) {
+            typedElement.textContent = typedElement.textContent.slice(0, -1);
+            setTimeout(deleteText, 30);
+          } else {
+            index = (index + 1) % texts.length;
+            setTimeout(typeText, 500);
+          }
+        }
+        typeChar();
+      }
+      typeText();
+    }
+
+    // Animações de scroll
+    function initScrollAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+      fadeElements.forEach(el => observer.observe(el));
+    }
+
+    // Barra de progresso
+    function initProgressBar() {
+      const progressBar = document.getElementById('progressBar');
+      if (!progressBar) return;
+      
+      window.addEventListener('scroll', () => {
+        const winHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrolled = (window.scrollY / winHeight) * 100;
+        progressBar.style.width = scrolled + '%';
+      });
+    }
+
+    // Botão voltar ao topo
+    function initBackToTop() {
+      const backBtn = document.getElementById('backToTopBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', scrollToTop);
+      }
+    }
+
+    // Inicializar tudo
+    document.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      initTypedText();
+      initScrollAnimations();
+      initProgressBar();
+      setupTabs();
+      initBackToTop();
+    });
+  </script>
+</body>
+</html>
